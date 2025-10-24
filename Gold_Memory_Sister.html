@@ -1,0 +1,422 @@
+<!doctype html>\n<html lang="hi"><head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+
+
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Memory — For Sister</title>
+<style>
+  :root{
+    --bg:#fff7fb;
+    --card:#fff;
+    --gold:#d4af37;
+    --pink:#ff6fa3;
+    --muted:#6b6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',sans-serif;background:linear-gradient(180deg,#fff7fb 0%,#fff 100%);color:#222}
+  .wrap{max-width:1100px;margin:18px auto;padding:18px}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.06)}
+  header{display:flex;align-items:center;gap:14px}
+  .badge{width:76px;height:76px;border-radius:12px;background:linear-gradient(180deg,#fff0f6,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pink);border:3px solid rgba(255,111,163,.12);font-size:20px}
+  h1{margin:0;font-size:22px;color:var(--pink);letter-spacing:0.6px}
+  p.lead{margin:6px 0;color:var(--muted)}
+  .layout{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:14px}
+  .left{min-height:520px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff8fb);border:1px solid rgba(255,111,163,.06)}
+  .slideshow{position:relative;border-radius:10px;overflow:hidden;background:#fdf5f8;min-height:360px;display:flex;align-items:center;justify-content:center}
+  .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .9s ease}
+  .slide.active{opacity:1}
+  .slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  .titleGold{position:absolute;left:18px;top:18px;background:linear-gradient(90deg,var(--gold),#ffdf7a);padding:8px 12px;border-radius:10px;font-weight:800;color:#2b1b00;box-shadow:0 6px 18px rgba(210,160,60,.12)}
+  .flower{position:absolute;right:18px;bottom:18px;pointer-events:none}
+  .controls{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .controls input[type=file]{display:none}
+  .btn{background:var(--pink);border:0;color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+  .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,.06);color:var(--pink);font-weight:700}
+  .right{padding:12px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,.03)}
+  label{font-weight:700;color:#444}
+  .slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  .slot{height:86px;border-radius:8px;border:1px dashed rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;background:#fff;position:relative;overflow:hidden}
+  .slot img{width:100%;height:100%;object-fit:cover}
+  .slot .num{position:absolute;left:8px;top:6px;background:rgba(0,0,0,.06);padding:4px 6px;border-radius:6px;font-weight:700;color:#222;font-size:12px}
+  .meme-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .meme-item{display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;background:linear-gradient(90deg,#fff,#fffaf6);border:1px solid rgba(0,0,0,.03)}
+  .meme-item img{width:54px;height:54px;object-fit:cover;border-radius:6px}
+  .meme-item .txt{font-weight:700;color:var(--pink)}
+  .audio-box{margin-top:12px;display:flex;gap:8px;align-items:center}
+  .lyric{margin-top:10px;padding:10px;border-radius:8px;background:linear-gradient(90deg,rgba(255,111,163,0.08),rgba(212,175,55,0.03));color:var(--pink);font-weight:800;letter-spacing:0.4px}
+  .footer{margin-top:12px;color:#666;font-size:13px;text-align:center}
+  @media(max-width:920px){.layout{grid-template-columns:1fr}.right{order:2}}
+  /* simple flower burst animation */
+  .burst{position:absolute;inset:0;pointer-events:none}
+  .petal{position:absolute;width:18px;height:28px;background:linear-gradient(180deg,#ffd6e0,#ffb6d5);border-radius:12px;transform-origin:center -6px;opacity:0}
+</style>
+
+
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="badge">🎁</div>
+        <div>
+          <h1>Gold Memory — For Sister</h1>
+          <p class="lead">खास यादें, फूलों जैसा एनीमेशन, पिंक टोन और 60s म्यूज़िक — खोलते ही सरप्राइज़!</p>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="left">
+          <div class="slideshow" id="slideshow">
+            <div class="titleGold">Gold Memory</div>
+            <!-- slides injected here -->
+            <div class="burst" id="burstArea"></div>
+            <!-- flower SVG as decoration -->
+            <svg class="flower" width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(50,50)">
+                <circle r="10" fill="#ffd166"></circle>
+                <g fill="#ff9ac4" opacity="0.85">
+                  <ellipse rx="8" ry="18" transform="rotate(0) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(45) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(90) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(135) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(180) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(225) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(270) translate(34,0)"></ellipse>
+                  <ellipse rx="8" ry="18" transform="rotate(315) translate(34,0)"></ellipse>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="controls">
+            <label style="width:100%;">Upload Photos (max 10) — फोटो चुनें और thumbnail पर क्लिक करके slideshow में जोड़ें</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <label class="btn">Choose Photo<input id="photoInput" type="file" accept="image/*" multiple=""></label>
+              <button class="btn ghost" id="clearAll">Clear All</button>
+              <button class="btn" id="startSlide">Start Slideshow</button>
+              <button class="btn ghost" id="stopSlide">Stop</button>
+            </div>
+
+            <div style="margin-top:10px">
+              <div class="slot-grid" id="slots">
+                <!-- 10 slots -->
+              <div class="slot" data-index="0"><div class="num">1</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="1"><div class="num">2</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="2"><div class="num">3</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="3"><div class="num">4</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="4"><div class="num">5</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="5"><div class="num">6</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="6"><div class="num">7</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="7"><div class="num">8</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="8"><div class="num">9</div><div class="emptyTxt">Empty</div></div><div class="slot" data-index="9"><div class="num">10</div><div class="emptyTxt">Empty</div></div></div>
+            </div>
+
+            <div class="lyric" id="lyricBox">भाई-बहन की सुनहरी यादें — हमेशा दिल के पास।</div>
+          </div>
+        </div>
+
+        <aside class="right">
+          <label>Uploaded Photos / Memes (click thumbnail to add to slideshow)</label>
+          <div id="thumbs" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+
+          <div style="margin-top:12px">
+            <label>Memes text (quick add)</label>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <input id="memeText" placeholder="Funny line for sister" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,.06)">
+              <button class="btn" id="addMeme">Add</button>
+            </div>
+            <div id="memeList" style="margin-top:8px"></div>
+          </div>
+
+          <div class="audio-box">
+            <div style="flex:1">
+              <label>Music (Upload MP3 or paste URL)</label>
+              <input id="musicFile" type="file" accept="audio/*" style="width:100%;margin-top:6px">
+              <input id="musicURL" placeholder="Or paste MP3 URL here" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,.06)">
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn" id="setMusic">Set Music</button>
+                <button class="btn ghost" id="muteToggle">Mute</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>Preview &amp; Download</label>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="downloadPNG">Download PNG</button>
+              <button class="btn ghost" id="exportHTML">Download HTML</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">
+            Tip: पहले photos upload करो, फिर Start Slideshow दबाओ। Music 60s रखें (या browser autoplay rules के कारण play तब मिलेगा जब user interact करेगा)।
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">Made with ❤️ — Surprise your Sister!</div>
+    </div>
+  </div>
+
+<!-- audio element -->
+<audio id="bgMusic" loop=""></audio>
+
+<script>
+  // State
+  const maxPhotos = 10;
+  const photoInput = document.getElementById('photoInput');
+  const thumbs = document.getElementById('thumbs');
+  const slots = document.getElementById('slots');
+  const slideshow = document.getElementById('slideshow');
+  const burstArea = document.getElementById('burstArea');
+  const startSlide = document.getElementById('startSlide');
+  const stopSlide = document.getElementById('stopSlide');
+  const setMusicBtn = document.getElementById('setMusic');
+  const musicFile = document.getElementById('musicFile');
+  const musicURL = document.getElementById('musicURL');
+  const bgMusic = document.getElementById('bgMusic');
+  const muteToggle = document.getElementById('muteToggle');
+  const addMemeBtn = document.getElementById('addMeme');
+  const memeText = document.getElementById('memeText');
+  const memeList = document.getElementById('memeList');
+  const lyricBox = document.getElementById('lyricBox');
+  const downloadPNG = document.getElementById('downloadPNG');
+  const exportHTML = document.getElementById('exportHTML');
+  const clearAll = document.getElementById('clearAll');
+  let uploaded = []; // {src, name}
+  let slides = []; // selected slide indexes
+  let slideTimer = null;
+  let current = 0;
+
+  // create slots UI
+  for(let i=0;i<maxPhotos;i++){
+    const s = document.createElement('div'); s.className='slot';
+    s.innerHTML = `<div class="num">${i+1}</div><div class="emptyTxt">Empty</div>`;
+    s.dataset.index = i;
+    slots.appendChild(s);
+    s.addEventListener('click', ()=>{ // remove assigned slide
+      const idx = parseInt(s.dataset.index);
+      if(slides.includes(idx)){
+        slides = slides.filter(x=>x!==idx);
+        renderSlides();
+      }
+    });
+  }
+
+  // handle file upload (multiple)
+  photoInput.addEventListener('change', async (e)=>{
+    const files = Array.from(e.target.files).slice(0, maxPhotos - uploaded.length);
+    for(const f of files){
+      const data = await readFile(f);
+      uploaded.push({src:data, name:f.name});
+    }
+    renderThumbs();
+  });
+
+  function readFile(file){
+    return new Promise((res,rej)=>{
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  function renderThumbs(){
+    thumbs.innerHTML = '';
+    uploaded.forEach((u, i)=>{
+      const img = document.createElement('img');
+      img.src = u.src; img.style.width='84px'; img.style.height='84px'; img.style.objectFit='cover'; img.style.borderRadius='8px';
+      img.title = u.name; img.style.cursor='pointer';
+      img.addEventListener('click', ()=> addToNextSlot(i));
+      thumbs.appendChild(img);
+    });
+  }
+
+  function addToNextSlot(uploadIndex){
+    // find first empty slot index
+    const allSlots = Array.from(slots.children);
+    for(let s of allSlots){
+      const idx = parseInt(s.dataset.index);
+      if(!s.querySelector('img')){
+        // put this image in slot
+        const im = document.createElement('img'); im.src = uploaded[uploadIndex].src;
+        im.style.width='100%'; im.style.height='100%'; im.style.objectFit='cover';
+        // clear children and append
+        s.innerHTML = `<div class="num">${idx+1}</div>`;
+        s.appendChild(im);
+        // add to slides array in order
+        if(!slides.includes(idx)) slides.push(idx);
+        renderSlides();
+        return;
+      }
+    }
+    alert('All slots filled (max '+maxPhotos+') — अगर बदलना है तो किसी slot पर क्लिक करके उसे खाली करो।');
+  }
+
+  // render slides in slideshow area
+  function renderSlides(){
+    // clear existing slide elements
+    Array.from(slideshow.querySelectorAll('.slide')).forEach(n=>n.remove());
+    // build slides from slots that have images
+    const slotImgs = Array.from(slots.children).map(s=>s.querySelector('img') ? s.querySelector('img').src : null);
+    const activeSlides = slotImgs.filter(src=>src!==null);
+    activeSlides.forEach((src, idx)=>{
+      const slide = document.createElement('div'); slide.className='slide'; if(idx===0) slide.classList.add('active');
+      slide.innerHTML = `<img src="${src}" alt="slide-${idx}" />`;
+      slideshow.appendChild(slide);
+    });
+  }
+
+  function startSlideshow(){
+    const slidesEls = Array.from(slideshow.querySelectorAll('.slide'));
+    if(slidesEls.length===0){ alert('Please add at least one photo to slots'); return; }
+    current = 0;
+    // make sure first active
+    slidesEls.forEach((s,i)=> s.classList.toggle('active', i===0));
+    if(slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(()=>{ nextSlide(); }, 5000); // change every 5s
+  }
+
+  function stopSlideshow(){ if(slideTimer) { clearInterval(slideTimer); slideTimer=null; } }
+
+  function nextSlide(){
+    const slidesEls = Array.from(slideshow.querySelectorAll('.slide'));
+    if(slidesEls.length===0) return;
+    slidesEls[current].classList.remove('active');
+    // flower burst for outgoing slide
+    createBurst();
+    current = (current+1) % slidesEls.length;
+    slidesEls[current].classList.add('active');
+  }
+
+  // Create little flower petals burst animation
+  function createBurst(){
+    const area = burstArea;
+    for(let i=0;i<10;i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const angle = Math.random()*360;
+      const r = 10 + Math.random()*120;
+      p.style.left = (50 + Math.cos(angle*Math.PI/180)*10) + '%';
+      p.style.top = (50 + Math.sin(angle*Math.PI/180)*10) + '%';
+      p.style.transform = `translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+      area.appendChild(p);
+      // animate
+      const dx = (Math.random()-0.5)*200;
+      const dy = -100 - Math.random()*200;
+      p.animate([
+        { transform: p.style.transform + ' scale(0.6)', opacity:1 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg) scale(0.2)`, opacity:0 }
+      ], { duration: 900 + Math.random()*400, easing:'cubic-bezier(.15,.7,.2,1)'});
+      setTimeout(()=> p.remove(), 1500);
+    }
+  }
+
+  // music handling: user can upload or paste URL; we will limit playing length using a timer (stop after 60s)
+  let musicStopTimer = null;
+  setMusicBtn.addEventListener('click', ()=>{
+    const url = musicURL.value.trim();
+    if(url){
+      bgMusic.src = url;
+      playMusicLimited60();
+      return;
+    }
+    const f = musicFile.files[0];
+    if(!f){ alert('Please choose an MP3 file or paste URL'); return; }
+    const urlLocal = URL.createObjectURL(f);
+    bgMusic.src = urlLocal;
+    playMusicLimited60();
+  });
+
+  function playMusicLimited60(){
+    bgMusic.currentTime = 0;
+    bgMusic.play().catch(()=>{/* autoplay blocked, user interaction may be required */});
+    if(musicStopTimer) clearTimeout(musicStopTimer);
+    musicStopTimer = setTimeout(()=>{ bgMusic.pause(); bgMusic.currentTime = 0; }, 60000); // stop after 60s
+  }
+
+  muteToggle.addEventListener('click', ()=>{
+    if(bgMusic.muted){ bgMusic.muted = false; muteToggle.innerText='Mute'; } else { bgMusic.muted = true; muteToggle.innerText='Unmute'; }
+  });
+
+  addMemeBtn.addEventListener('click', ()=>{
+    const t = memeText.value.trim();
+    if(!t) return;
+    const item = document.createElement('div'); item.className='meme-item';
+    item.innerHTML = `<div style="flex:1"><div class="txt">${t}</div></div><div><button class="btn ghost">Add to Slide</button></div>`;
+    memeList.appendChild(item);
+    memeText.value='';
+    // button to overlay as text sticker on current slide
+    const b = item.querySelector('button');
+    b.addEventListener('click', ()=> addTextOverlay(t));
+  });
+
+  function addTextOverlay(text){
+    // find active slide image and overlay text as small caption (simple)
+    const active = slideshow.querySelector('.slide.active img');
+    if(!active){ alert('Start slideshow and then add text to overlay on current slide'); return; }
+    // create floating caption
+    const cap = document.createElement('div');
+    cap.className = 'stickerCaption';
+    cap.style.position='absolute';
+    cap.style.left='12px';
+    cap.style.bottom='18px';
+    cap.style.padding='8px 12px';
+    cap.style.background='rgba(255,111,163,0.82)';
+    cap.style.color='#fff';
+    cap.style.fontWeight='800';
+    cap.style.borderRadius='8px';
+    cap.innerText = text;
+    // append to slideshow (remove after 5s)
+    slideshow.appendChild(cap);
+    setTimeout(()=> cap.remove(), 5000);
+  }
+
+  // Start/Stop slideshow buttons
+  startSlide.addEventListener('click', ()=>{ renderSlides(); startSlideshow(); tryPlayMusicOnUserAction(); });
+  stopSlide.addEventListener('click', ()=>{ stopSlideshow(); });
+
+  function tryPlayMusicOnUserAction(){
+    // browsers often block autoplay — try to play on user action (this click is user interaction)
+    bgMusic.play().catch(()=>{});
+  }
+
+  // Download PNG: draw current active slide with caption on canvas
+  downloadPNG.addEventListener('click', async ()=>{
+    const activeImg = slideshow.querySelector('.slide.active img');
+    if(!activeImg){ alert('Start slideshow and select a slide'); return; }
+    const img = await loadImg(activeImg.src);
+    const w = img.width, h = img.height;
+    const cn = document.createElement('canvas'); cn.width = w; cn.height = h;
+    const ctx = cn.getContext('2d');
+    ctx.drawImage(img,0,0,w,h);
+    // export
+    const url = cn.toDataURL('image/png');
+    const a = document.createElement('a'); a.href = url; a.download = 'gold_memory.png'; a.click();
+  });
+
+  // Export HTML (download current document)
+  exportHTML.addEventListener('click', ()=>{
+    const content = '<!doctype html>\\n' + document.documentElement.outerHTML;
+    const blob = new Blob([content], {type:'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'Gold_Memory_Sister.html'; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // helper image loader
+  function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; i.crossOrigin='anonymous'; }); }
+
+  // clear all
+  clearAll.addEventListener('click', ()=>{ uploaded=[]; thumbs.innerHTML=''; Array.from(slots.children).forEach(s => { s.innerHTML = `<div class="num">${s.dataset.index}</div><div class="emptyTxt">Empty</div>`}); Array.from(slideshow.querySelectorAll('.slide')).forEach(n=>n.remove()); });
+
+  // small helper to avoid autoplay problems: on any user touch/click try to play music if set
+  document.addEventListener('click', ()=>{ if(bgMusic.src) bgMusic.play().catch(()=>{}); }, {once:false});
+
+  // initial lyric style (pink)
+  lyricBox.innerText = 'भाई-बहन की सुनहरी यादें — हमेशा दिल के पास।';
+
+</script>
+
+</body></html>
